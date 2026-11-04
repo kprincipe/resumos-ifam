@@ -3,6 +3,7 @@ title: Desenvolvimento de Aplicações Web
 date: 07-08-2026
 ---
 
+
 # 1. EMENTA DA DISCIPLINA
 - Conceitos básicos sobre internet e desenvolvimento web;
 - Arquitetura web;

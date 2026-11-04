@@ -51,9 +51,33 @@ date: 29-07-2026
 - Ópticas;
     + CD, DVDs, BluRay.
 
-# 3. Gerências do Sistema Operacional
+# 3 GERÊNCIAS DO SISTEMA OPERACIONAL
 - CPU (processos);
 - Memórias (registradores, cache, memória principal);
 - Armazenamento (arquivos);
 - Dispositivos de entrada/saída (vídeo, som, teclado, mouse).
 
+# 4 PROCESSO
+&emsp;Um processo é um programa que entra em execução.
+&emsp;A memória não é onde um programa é executado mas sim a área onde as instruções são armazenadas para serem executadas pelo processador.
+
+```
+| Fila de processos | --> | Novo Processo | --admissão--> | Pronto | 
+```
+
+- **Quantum**: Tempo que um processo tem para ser executado ou tempo que leva para o braço do HD chegar em uma informação.
+- **PCB**: Tabela com a lista de todos os processos a serem executados, em execução e já executados.
+    + Armazena contexto da CPU;
+    + Estados dos processos;
+    + Identidicadores dos processos pai e filhos;
+    + Conteúdo dos registradores;
+    + Norma de escalonamento para decidir processo com maior prioridade;
+
+- **PID**: Process Identifier.
+    + Um processo pode se dividir em vários processos (processo pai e filho);
+    + O pai ganha um *PID*, enquanto que o filho tem um *PPID*.
+
+# 4.1 Comunicação entre Processos
+- **PIPE**: Comunicação direta entre processos pai e filho;
+- **FIFO**: Processo comunicando com outro processo não sequenciais;
+- **Filas**: Um processo comunica com vários processos simultâneamente.
