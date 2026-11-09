@@ -59,8 +59,18 @@ begin
     
 	insert into venda(vencodigo, vendata, venfilcodigo, venclicodigo, venfuncodigo, venfpcodigo)
     values(null, current_date(), p_filcodigo, p_clicodigo, p_funcodigo, p_fpcodigo);
+    
+    
 end$$
 delimiter ;
+
+drop procedure sp_inserir_venda;
+
+use bd2026;
+
+select *
+from venda
+where left(vendata, 4) = 2026;
 
 -- Error Code: 1452 Cannot add or update a child row: a foreign key constraint fails (`bd2026`.`venda`, CONSTRAINT `venda_ibfk_3` FOREIGN KEY (`venfuncodigo`) REFERENCES `vendedor` (`vefuncodigo`))
 
@@ -145,4 +155,5 @@ select *
 from produto
 where procodigo = 1;
 
-call sp_diminuir_saldo(1, 2);
+call sp_diminuir_saldo((select max(procodigo) from produto), 2);
+
