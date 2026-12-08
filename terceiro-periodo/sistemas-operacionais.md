@@ -62,7 +62,7 @@ date: 29-07-2026
 &emsp;A memória não é onde um programa é executado mas sim a área onde as instruções são armazenadas para serem executadas pelo processador.
 
 ```
-| Fila de processos | --> | Novo Processo | --admissão--> | Pronto | 
+| Fila de processos | --> | Novo Processo | -- admissão --> | Pronto | 
 ```
 
 - **Quantum**: Tempo que um processo tem para ser executado ou tempo que leva para o braço do HD chegar em uma informação.
@@ -81,3 +81,36 @@ date: 29-07-2026
 - **PIPE**: Comunicação direta entre processos pai e filho;
 - **FIFO**: Processo comunicando com outro processo não sequenciais;
 - **Filas**: Um processo comunica com vários processos simultâneamente.
+
+# 4.2 Threads
+Uma _thread_ é um _fluxo de execução_ de um processo.
+
+> Não confundir *Thread* com *Processo*!! Uma thread é uma execução dentro de um processo.
+
+- *Processo conflitante* é quando um processo pede um recurso e outro também precisa dele.
+
+- Um processo pode ter uma ou várias _threads_;
+- _Threads_ de um mesmo processo ocupam um mesmo espaço de memória;
+- Cada thread tem seu próprio _registrador_ em pilha de execução;
+
+## 4.2.1 Concorrência
+Duas ou mais atividades (threads) avançam durante o mesmo período mesmo que *não executem no mesmo instante*.
+
+## 4.2.2 Paralelismo
+Duas ou mais atividades (threads) *executam simultâneamente*.
+
+## 4.2.3 Níveis de Thread
+- **Nível de Usuário**: Biblioteca no espaço do usuário organiza a execução das threads;
+    + No caso puro, chamado de _muitos para um_. Diversas threads de um mesmo processo acessam o mesmo registrador;
+    + Processo inteiro é interrompido caso o registrador falhe.
+
+- **Nível de Kernel**: Cada thread executa em um *registrador próprio*;
+    + Outras threads continuem em execução caso um registrador falhe.
+
+- **Modelo muitos-para-muitos**: Várias threads da aplicação são distribuídas entre várias unidades de execução.
+
+# 5 ESCALONAMENTO DA CPU
+Decisão de qual tarefa pronta irá utilizar a CPU.
+
+- *Quantum*: Tempo de espera que uma tarefa toma para ser executada?
+
